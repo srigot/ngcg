@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TemplatesModule } from '../templates.module';
 
 import { DefaultPageComponent } from './default-page.component';
 
@@ -8,7 +9,7 @@ describe('DefaultPageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DefaultPageComponent ]
+      imports: [TemplatesModule]
     })
     .compileComponents();
 

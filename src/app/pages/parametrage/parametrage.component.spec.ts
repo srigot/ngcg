@@ -1,4 +1,9 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatListModule } from '@angular/material/list';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { of } from 'rxjs';
+import { ParametrageService } from 'src/app/services/parametrage.service';
 
 import { ParametrageComponent } from './parametrage.component';
 
@@ -6,9 +11,14 @@ describe('ParametrageComponent', () => {
   let component: ParametrageComponent;
   let fixture: ComponentFixture<ParametrageComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ ParametrageComponent ]
+      declarations: [ParametrageComponent],
+      imports: [ReactiveFormsModule, MatListModule, MatSlideToggleModule],
+      providers: [{
+        provide: ParametrageService,
+        useValue: { showHistorique$: of(true), modifyParamShowHistorique: () => undefined },
+      }]
     })
     .compileComponents();
   }));

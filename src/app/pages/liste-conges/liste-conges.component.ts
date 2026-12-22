@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, Signal } from '@angular/core';
+import { Component, inject, Signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs/operators';
 import { Conges } from 'src/app/models/conges';
@@ -14,7 +14,7 @@ interface AffichageConges extends Conges {
   styleUrls: ['./liste-conges.component.scss'],
   standalone: false
 })
-export class ListeCongesComponent implements OnInit {
+export class ListeCongesComponent {
   private _congesService = inject(CongesService);
 
   displayedColumns: string[] = ['dateDebut', 'dateFin', 'joursPris', 'actions'];
@@ -24,9 +24,6 @@ export class ListeCongesComponent implements OnInit {
     this.listeConges = toSignal(this._congesService.getAllConges().pipe(
       map(conges => conges.map(conge => ({ ...conge, totalJours: conge.joursPris.reduce((a, b) => a + b.nombreJours, 0) })))
     ));
-  }
-
-  ngOnInit() {
   }
 
 }

@@ -1,11 +1,10 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-import { ReactiveFormsModule } from '@angular/forms';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { RouterTestingModule } from '@angular/router/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
-import { MatInputModule } from '@angular/material/input';
-import { MatRadioModule } from '@angular/material/radio';
-import { MatSelectModule } from '@angular/material/select';
+import { of } from 'rxjs';
+import { CongesService } from 'src/app/services/conges.service';
+import { TypesService } from 'src/app/services/types.service';
+import { ListeCongesModule } from '../liste-conges.module';
 
 import { EditComponent } from './edit.component';
 
@@ -13,17 +12,12 @@ describe('EditComponent', () => {
   let component: EditComponent;
   let fixture: ComponentFixture<EditComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ EditComponent ],
-      imports: [
-        NoopAnimationsModule,
-        ReactiveFormsModule,
-        MatButtonModule,
-        MatCardModule,
-        MatInputModule,
-        MatRadioModule,
-        MatSelectModule,
+      imports: [ListeCongesModule, NoopAnimationsModule, RouterTestingModule],
+      providers: [
+        { provide: CongesService, useValue: { getConge: () => of(null) } },
+        { provide: TypesService, useValue: { getTypesAvecRestantFiltres: () => of([]) } },
       ]
     }).compileComponents();
   }));
