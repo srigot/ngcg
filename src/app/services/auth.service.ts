@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Auth, GoogleAuthProvider, reauthenticateWithPopup, signInWithPopup, signOut, user, User, UserCredential } from '@angular/fire/auth';
+import { Auth, GoogleAuthProvider, OAuthCredential, reauthenticateWithPopup, signInWithPopup, signOut, user, User, UserCredential } from '@angular/fire/auth';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
@@ -49,7 +49,7 @@ export class AuthService {
   }
 
   async login(): Promise<UserCredential> {
-    const userCredential = await signInWithPopup(this._auth, this.googleProvider());
+    const userCredential = await this.signInWithGoogle();
     this.cacheCalendarAccessToken(userCredential);
     return userCredential;
   }
@@ -76,7 +76,7 @@ export class AuthService {
       return;
     }
 
-    const userCredential = await reauthenticateWithPopup(currentUser, this.googleProvider());
+    const userCredential = await this.reauthenticateWithGoogle(currentUser);
     this.cacheCalendarAccessToken(userCredential);
     if (!this.calendarAccessToken) {
       throw new Error('Google did not provide an access token for Calendar');
@@ -91,7 +91,7 @@ export class AuthService {
   }
 
   private cacheCalendarAccessToken(userCredential: UserCredential): void {
-    const credential = GoogleAuthProvider.credentialFromResult(userCredential);
+    const credential = this.credentialFromResult(userCredential);
     this.calendarAccessToken = credential?.accessToken ?? null;
     this.calendarTokenUserId = this.calendarAccessToken ? userCredential.user.uid : null;
     this.calendarTokenExpiresAt = this.calendarAccessToken ? Date.now() + CALENDAR_TOKEN_LIFETIME : 0;
@@ -101,6 +101,18 @@ export class AuthService {
     this.calendarAccessToken = null;
     this.calendarTokenUserId = null;
     this.calendarTokenExpiresAt = 0;
+  }
+
+  protected signInWithGoogle(): Promise<UserCredential> {
+    return signInWithPopup(this._auth, this.googleProvider());
+  }
+
+  protected reauthenticateWithGoogle(currentUser: User): Promise<UserCredential> {
+    return reauthenticateWithPopup(currentUser, this.googleProvider());
+  }
+
+  protected credentialFromResult(userCredential: UserCredential): OAuthCredential | null {
+    return GoogleAuthProvider.credentialFromResult(userCredential);
   }
 
   get user$(): Observable<User> {

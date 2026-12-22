@@ -1,7 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { Auth, GoogleAuthProvider, OAuthCredential, User, UserCredential } from '@angular/fire/auth';
-import * as firebaseAuth from '@angular/fire/auth';
+import { Auth, OAuthCredential, User, UserCredential } from '@angular/fire/auth';
 import { AuthService } from './auth.service';
+
+interface AuthServiceTestHooks {
+  signInWithGoogle(): Promise<UserCredential>;
+  reauthenticateWithGoogle(user: User): Promise<UserCredential>;
+  credentialFromResult(userCredential: UserCredential): OAuthCredential | null;
+}
 
 describe('AuthService', () => {
   let gapiMock: any;
@@ -28,10 +33,6 @@ describe('AuthService', () => {
     });
   });
 
-  afterEach(() => {
-    delete (window as any).gapi;
-  });
-
   it('should be created', () => {
     const service: AuthService = TestBed.inject(AuthService);
     expect(service).toBeTruthy();
@@ -48,30 +49,27 @@ describe('AuthService', () => {
 
   it('reauthenticates a persisted Firebase user and sets the Google Calendar token', async () => {
     const googleCredential = { accessToken: 'calendar-access-token' } as OAuthCredential;
-    spyOn(firebaseAuth, 'reauthenticateWithPopup').and.returnValue(Promise.resolve(userCredential));
-    spyOn(GoogleAuthProvider, 'credentialFromResult').and.returnValue(googleCredential);
-
     const service = TestBed.inject(AuthService);
+    const hooks = service as unknown as AuthServiceTestHooks;
+    const reauthenticate = spyOn(hooks, 'reauthenticateWithGoogle').and.returnValue(Promise.resolve(userCredential));
+    spyOn(hooks, 'credentialFromResult').and.returnValue(googleCredential);
     await service.ensureCalendarAccess();
 
-    expect(firebaseAuth.reauthenticateWithPopup).toHaveBeenCalledWith(
-      authUser,
-      jasmine.any(GoogleAuthProvider),
-    );
+    expect(reauthenticate).toHaveBeenCalledWith(authUser);
     expect(gapiMock.client.setToken).toHaveBeenCalledWith({ access_token: 'calendar-access-token' });
   });
 
   it('does not reauthenticate again while the cached Google token is valid', async () => {
     const googleCredential = { accessToken: 'calendar-access-token' } as OAuthCredential;
-    spyOn(firebaseAuth, 'signInWithPopup').and.returnValue(Promise.resolve(userCredential));
-    spyOn(firebaseAuth, 'reauthenticateWithPopup').and.returnValue(Promise.resolve(userCredential));
-    spyOn(GoogleAuthProvider, 'credentialFromResult').and.returnValue(googleCredential);
-
     const service = TestBed.inject(AuthService);
+    const hooks = service as unknown as AuthServiceTestHooks;
+    spyOn(hooks, 'signInWithGoogle').and.returnValue(Promise.resolve(userCredential));
+    const reauthenticate = spyOn(hooks, 'reauthenticateWithGoogle').and.returnValue(Promise.resolve(userCredential));
+    spyOn(hooks, 'credentialFromResult').and.returnValue(googleCredential);
     await service.login();
     await service.ensureCalendarAccess();
 
-    expect(firebaseAuth.reauthenticateWithPopup).not.toHaveBeenCalled();
+    expect(reauthenticate).not.toHaveBeenCalled();
     expect(gapiMock.client.setToken).toHaveBeenCalledWith({ access_token: 'calendar-access-token' });
   });
 });
