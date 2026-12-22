@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { User } from '@angular/fire/auth';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -13,6 +13,7 @@ import { AuthService } from 'src/app/services/auth.service';
         MatMenuModule,
         MatIconModule,],
     templateUrl: './avatar.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./avatar.component.scss']
 })
 export class AvatarComponent implements OnInit {

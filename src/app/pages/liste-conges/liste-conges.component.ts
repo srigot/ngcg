@@ -1,4 +1,4 @@
-import { Component, inject, Signal } from '@angular/core';
+import { Component, inject, Signal, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs/operators';
 import { Conges } from 'src/app/models/conges';
@@ -12,6 +12,7 @@ interface AffichageConges extends Conges {
   selector: 'app-liste-conges',
   templateUrl: './liste-conges.component.html',
   styleUrls: ['./liste-conges.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ListeCongesComponent {

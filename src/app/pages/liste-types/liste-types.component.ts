@@ -1,4 +1,4 @@
-import { Component, inject, Signal } from '@angular/core';
+import { Component, inject, Signal, ChangeDetectionStrategy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { TypeConges } from 'src/app/models/type-conges';
 import { TypesService } from 'src/app/services/types.service';
@@ -7,6 +7,7 @@ import { TypesService } from 'src/app/services/types.service';
   selector: 'app-liste-types',
   templateUrl: './liste-types.component.html',
   styleUrls: ['./liste-types.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ListeTypesComponent {

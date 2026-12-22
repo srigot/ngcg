@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder } from '@angular/forms';
 import { MatSlideToggleChange } from '@angular/material/slide-toggle';
 import { ParametrageService } from 'src/app/services/parametrage.service';
@@ -7,6 +7,7 @@ import { ParametrageService } from 'src/app/services/parametrage.service';
     selector: 'app-parametrage',
     templateUrl: './parametrage.component.html',
     styleUrls: ['./parametrage.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ParametrageComponent implements OnInit {
