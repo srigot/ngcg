@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import moment from 'moment';
 import { Conges } from '../models/conges';
+import { AuthService } from './auth.service';
 
 declare const gapi: any;
 
@@ -12,20 +13,25 @@ const COLOR_ID = '2';
 })
 export class CalendarService {
 
-  getListeCalendrier() {
-    gapi.client.calendar.events.list({ calendarId: CALENDAR_ID }).then((res) => {
+  constructor(private authService: AuthService) { }
+
+  async getListeCalendrier(): Promise<any> {
+    await this.authService.ensureCalendarAccess();
+    return gapi.client.calendar.events.list({ calendarId: CALENDAR_ID }).then((res) => {
       console.log(res);
     });
-
   }
 
-  insertEvent(conge: Conges): Promise<any> {
+  async insertEvent(conge: Conges): Promise<any> {
+    await this.authService.ensureCalendarAccess();
     return gapi.client.calendar.events.insert({
       calendarId: CALENDAR_ID,
       ...this.getDatas(conge),
     });
   }
-  updateEvent(conge: Conges): Promise<any> {
+
+  async updateEvent(conge: Conges): Promise<any> {
+    await this.authService.ensureCalendarAccess();
     return gapi.client.calendar.events.update({
       calendarId: CALENDAR_ID,
       eventId: conge.eventId,
