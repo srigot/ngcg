@@ -19,6 +19,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { LoginComponent } from './pages/login/login.component';
 import { AvatarComponent } from './components/avatar/avatar.component';
+import { PrivacyPolicyComponent } from './pages/privacy-policy/privacy-policy.component';
 
 registerLocaleData(localeFr, 'fr');
 
@@ -26,6 +27,7 @@ registerLocaleData(localeFr, 'fr');
   declarations: [
     AppComponent,
     LoginComponent,
+    PrivacyPolicyComponent,
   ],
   imports: [
     BrowserModule,

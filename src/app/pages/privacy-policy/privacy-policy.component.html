@@ -1,0 +1,83 @@
+<main class="privacy-policy">
+  <h1>Politique de confidentialité</h1>
+  <p>Dernière mise à jour : 22 décembre 2026</p>
+
+  <h2>Responsable et contact</h2>
+  <p>
+    Le responsable de cette application est Sébastien RIGOT, établi en France.
+    Pour toute question ou demande concernant vos données personnelles, écrivez à
+    <a href="mailto:sebastien.rigot@gmail.com">sebastien.rigot@gmail.com</a>.
+  </p>
+
+  <h2>Données traitées et utilisation</h2>
+  <p>
+    L’application sert à gérer vos congés et vos types de congés, et à synchroniser
+    les événements correspondants avec votre agenda Google. Lors de la connexion
+    avec Google, Firebase Authentication traite les informations de compte fournies
+    par Google pour vous authentifier. L’application utilise l’identifiant Firebase
+    de votre compte pour associer vos données et peut afficher votre nom et votre
+    photo de profil.
+  </p>
+  <p>
+    Les données de congés enregistrées comprennent les dates de début et de fin,
+    les types et nombres de jours pris, le caractère prévisionnel et, le cas échéant,
+    l’identifiant de l’événement Google Calendar associé. Les types de congés
+    comprennent leur nom, leurs dates, le nombre de jours et leur caractère
+    anticipable. Un réglage mémorise également si l’historique doit être affiché.
+  </p>
+
+  <h2>Google Calendar</h2>
+  <p>
+    Si vous autorisez l’accès à Google Calendar, l’application demande
+    l’autorisation de lecture et d’écriture
+    (<code>https://www.googleapis.com/auth/calendar</code>). Les opérations de
+    l’application ciblent votre agenda principal : elles peuvent lire la liste de
+    ses événements et créer ou mettre à jour les événements de congé, avec leurs
+    dates et leur intitulé. L’application ne copie pas la liste de votre agenda
+    dans Firestore : elle y conserve seulement l’identifiant d’un événement lié à
+    une fiche de congé. Ces données servent aux fonctions de congés décrites ici,
+    et ne sont pas utilisées par l’application à des fins publicitaires. Vous
+    pouvez révoquer l’autorisation depuis les paramètres de votre compte Google.
+  </p>
+  <p>
+    La suppression d’une fiche de congé dans l’application ne supprime pas
+    l’événement correspondant de Google Calendar. Si vous souhaitez aussi le
+    supprimer, faites-le dans Google Calendar.
+  </p>
+
+  <h2>Stockage, conservation et suppression</h2>
+  <p>
+    Les fiches de congés, les types de congés et le réglage d’historique sont stockés
+    dans Cloud Firestore, dans des données associées à votre identifiant de compte.
+    Ils sont conservés jusqu’à leur suppression. L’application ne crée pas de journal
+    d’activité distinct dans Firestore.
+  </p>
+  <p>
+    Vous pouvez supprimer les fiches proposées dans l’application. Pour demander
+    la suppression des données associées à votre compte, contactez
+    <a href="mailto:sebastien.rigot@gmail.com">sebastien.rigot@gmail.com</a>.
+    Les événements déjà créés dans Google Calendar restent dans votre compte Google
+    et doivent être supprimés séparément.
+  </p>
+
+  <h2>Services tiers</h2>
+  <p>
+    L’application utilise Google Firebase Authentication pour la connexion et
+    Cloud Firestore pour le stockage, ainsi que les services Google Calendar et les
+    ressources Google Fonts et Material Icons chargées par l’application. Ces
+    services sont fournis par Google et traitent les données nécessaires à leur
+    fonctionnement selon leurs propres règles de confidentialité.
+  </p>
+  <ul>
+    <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Confidentialité Google</a></li>
+    <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Confidentialité et sécurité Firebase</a></li>
+    <li><a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Règles Google API Services sur les données utilisateur</a></li>
+  </ul>
+
+  <h2>Vos demandes</h2>
+  <p>
+    Pour toute demande d’accès, de rectification ou de suppression concernant les
+    données de l’application, vous pouvez contacter le responsable à l’adresse
+    indiquée ci-dessus.
+  </p>
+</main>
