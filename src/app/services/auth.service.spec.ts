@@ -37,6 +37,15 @@ describe('AuthService', () => {
     expect(service).toBeTruthy();
   });
 
+  it('uses the gapi.load timeout callback option', () => {
+    TestBed.inject(AuthService);
+
+    const loadOptions = gapiMock.load.calls.mostRecent().args[1];
+    expect(loadOptions.timeout).toBe(10000);
+    expect(typeof loadOptions.ontimeout).toBe('function');
+    expect(loadOptions.timeout_callback).toBeUndefined();
+  });
+
   it('reauthenticates a persisted Firebase user and sets the Google Calendar token', async () => {
     const googleCredential = { accessToken: 'calendar-access-token' } as OAuthCredential;
     spyOn(firebaseAuth, 'reauthenticateWithPopup').and.returnValue(Promise.resolve(userCredential));

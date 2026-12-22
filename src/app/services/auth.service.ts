@@ -43,7 +43,7 @@ export class AuthService {
         },
         onerror: (error) => reject(error),
         timeout: 10000,
-        timeout_callback: () => reject(new Error('Google API client initialization timed out')),
+        ontimeout: () => reject(new Error('Google API client initialization timed out')),
       });
     });
   }
