@@ -11,18 +11,18 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "^20.3.36",
+    "@angular/animations": "^21.2.28",
     "@angular/cdk": "^20.2.14",
-    "@angular/common": "^20.3.36",
-    "@angular/compiler": "^20.3.36",
-    "@angular/core": "^20.3.36",
+    "@angular/common": "^21.2.28",
+    "@angular/compiler": "^21.2.28",
+    "@angular/core": "^21.2.28",
     "@angular/fire": "^20.1.1",
-    "@angular/forms": "^20.3.36",
+    "@angular/forms": "^21.2.28",
     "@angular/material": "^20.2.14",
     "@angular/material-moment-adapter": "^20.2.14",
-    "@angular/platform-browser": "^20.3.36",
-    "@angular/platform-browser-dynamic": "^20.3.36",
-    "@angular/router": "^20.3.36",
+    "@angular/platform-browser": "^21.2.28",
+    "@angular/platform-browser-dynamic": "^21.2.28",
+    "@angular/router": "^21.2.28",
     "@ngneat/until-destroy": "^8.1.4",
     "moment": "^2.30.1",
     "rxjs": "~7.8.1",
@@ -30,11 +30,11 @@
     "zone.js": "~0.15.1"
   },
   "devDependencies": {
-    "@angular-devkit/architect": "0.2003.43",
-    "@angular-devkit/build-angular": "^20.3.43",
-    "@angular/cli": "^20.3.43",
-    "@angular/compiler-cli": "^20.3.36",
-    "@angular/language-service": "^20.3.36",
+    "@angular-devkit/architect": "0.2102.34",
+    "@angular-devkit/build-angular": "^21.2.34",
+    "@angular/cli": "^21.2.34",
+    "@angular/compiler-cli": "^21.2.28",
+    "@angular/language-service": "^21.2.28",
     "@types/jasmine": "~3.3.8",
     "@types/jasminewd2": "~2.0.3",
     "@types/node": "^12.11.1",
@@ -56,6 +56,6 @@
     "open": "^7.0.3",
     "protractor": "~7.0.0",
     "ts-node": "~7.0.0",
-    "typescript": "~5.8.3"
+    "typescript": "~5.9.3"
   }
 }
