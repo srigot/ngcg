@@ -13,7 +13,7 @@ import { CalendarService } from 'src/app/services/calendar.service';
     standalone: false
 })
 export class LoginComponent {
-  user$: Observable<User>;
+  user$: Observable<User | null>;
 
   constructor(public authService: AuthService, private calendarService: CalendarService, private router: Router) {
     this.user$ = this.authService.user$;

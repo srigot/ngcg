@@ -9,8 +9,8 @@ import { AuthService } from './auth.service';
 })
 export class ParametrageService {
   private _showHistoriqueSubject$ = new BehaviorSubject(true);
-  private _docShowHistorique: DocumentReference<unknown>;
-  private docSubscription: Subscription = null;
+  private _docShowHistorique: DocumentReference<unknown> | null = null;
+  private docSubscription: Subscription | null = null;
 
   constructor(
     public auth: AuthService,
@@ -43,6 +43,8 @@ export class ParametrageService {
   }
 
   modifyParamShowHistorique(valeur: boolean) {
-    setDoc(this._docShowHistorique, { valeur });
+    if (this._docShowHistorique) {
+      setDoc(this._docShowHistorique, { valeur });
+    }
   }
 }

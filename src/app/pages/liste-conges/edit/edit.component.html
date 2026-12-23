@@ -26,7 +26,7 @@
           }
         </mat-form-field>
       </div>
-      @for (item of congeForm.get('joursPris')?.controls; track item; let i = $index) {
+      @for (item of congeForm.controls.joursPris.controls; track item; let i = $index) {
         <div formArrayName="joursPris">
           <div class="row" [formGroupName]="i">
             <mat-form-field class="flex-auto">
@@ -34,7 +34,7 @@
                 [disabled]="!listeTypesConges|| listeTypesConges.length < 1">
                 @for (type of listeTypesConges; track type) {
                   <mat-option [value]="type.key">
-                    {{ type.nom }} <small>- (Restant : {{type.nombreJours - type.joursPoses}})</small>
+                    {{ type.nom }} <small>- (Restant : {{type.nombreJours - (type.joursPoses ?? 0)}})</small>
                   </mat-option>
                 }
               </mat-select>
