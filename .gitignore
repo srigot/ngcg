@@ -48,6 +48,8 @@ Thumbs.db
 
 .angular
 
+src/environments/firebase.ts
+
 # Firebase
 .firebase
 *-debug.log
