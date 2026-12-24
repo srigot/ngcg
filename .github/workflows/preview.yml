@@ -73,4 +73,4 @@ jobs:
       - name: Deploy preview channel
         env:
           CHANNEL_ID: pr-${{ github.event.pull_request.number }}
-        run: ./node_modules/.bin/firebase hosting:channel:deploy "$CHANNEL_ID" --only hosting --project mescg-3237d --expires 7d --non-interactive
+        run: ./node_modules/.bin/firebase hosting:channel:deploy "$CHANNEL_ID" --project mescg-3237d --expires 7d --non-interactive
