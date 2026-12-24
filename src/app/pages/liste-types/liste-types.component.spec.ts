@@ -13,7 +13,10 @@ describe('ListeTypesComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [ListeTypesModule, RouterTestingModule],
-      providers: [{ provide: TypesService, useValue: { getTypesAvecRestantFiltres: () => of([]) } }]
+      providers: [{
+        provide: TypesService,
+        useValue: { getTypesAvecRestantFiltres: () => of([]), loaded$: of(true) }
+      }]
     })
     .compileComponents();
   }));
@@ -26,5 +29,9 @@ describe('ListeTypesComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should show a helpful message when there are no leave types', () => {
+    expect(fixture.nativeElement.querySelector('.empty-state')).not.toBeNull();
   });
 });

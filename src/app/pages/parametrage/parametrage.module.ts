@@ -5,6 +5,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatListModule } from '@angular/material/list';
 import { ReactiveFormsModule } from '@angular/forms';
+import { TemplatesModule } from 'src/app/templates/templates.module';
 
 const route: Routes = [
   { path: '', component: ParametrageComponent },
@@ -18,6 +19,7 @@ const route: Routes = [
     MatSlideToggleModule,
     MatListModule,
     ReactiveFormsModule,
+    TemplatesModule,
   ],
   exports: [
     RouterModule,

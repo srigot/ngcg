@@ -3,11 +3,11 @@
     <ng-container>
       <div class="row">
         <div class="col">
-          <mat-form-field class="full-width">
+          <mat-form-field class="full-width" appearance="outline">
             <input matInput placeholder="Nom" formControlName="nom">
             @if (typeForm.controls['nom'].hasError('required')) {
               <mat-error>
-                La date de début est <strong>obligatoire</strong>
+                Le nom est <strong>obligatoire</strong>
               </mat-error>
             }
           </mat-form-field>
@@ -15,14 +15,14 @@
       </div>
       <div class="row">
         <div class="col">
-          <mat-form-field class="full-width">
+          <mat-form-field class="full-width" appearance="outline">
             <input matInput [matDatepicker]="dateDebutPicker" placeholder="Date de début" formControlName="dateDebut">
             <mat-datepicker-toggle matSuffix [for]="dateDebutPicker"></mat-datepicker-toggle>
             <mat-datepicker #dateDebutPicker></mat-datepicker>
           </mat-form-field>
         </div>
         <div class="col">
-          <mat-form-field class="full-width">
+          <mat-form-field class="full-width" appearance="outline">
             <input matInput [matDatepicker]="dateFinPicker" placeholder="Date de fin" formControlName="dateFin">
             <mat-datepicker-toggle matSuffix [for]="dateFinPicker"></mat-datepicker-toggle>
             <mat-datepicker #dateFinPicker></mat-datepicker>
@@ -31,7 +31,7 @@
       </div>
       <div class="row">
         <div class="col">
-          <mat-form-field class="full-width">
+          <mat-form-field class="full-width" appearance="outline">
             <input matInput placeholder="Nombre de jours" formControlName="nombreJours">
             @if (typeForm.controls['nombreJours'].hasError('required')) {
               <mat-error>
@@ -48,12 +48,12 @@
       </div>
     </ng-container>
     <ng-container actions>
-      <button mat-raised-button color="primary" type="submit">Valider</button>
+      <button mat-flat-button color="primary" type="submit">Enregistrer</button>
       @if (modeEdition) {
-        <button mat-raised-button color="warn" type="button" (click)="onDelete()">Supprimer</button>
+        <button mat-stroked-button color="warn" type="button" (click)="onDelete()">Supprimer</button>
       }
       @if (!modeEdition) {
-        <button mat-raised-button color="warn" type="button" (click)="close()">Annuler</button>
+        <button mat-button type="button" (click)="close()">Annuler</button>
       }
     </ng-container>
   </app-default-page>

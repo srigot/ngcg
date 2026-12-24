@@ -10,8 +10,15 @@
   display: flex;
   justify-content: flex-start;
   flex-wrap: wrap;
+  gap: 0 0.75rem;
 
   mat-form-field {
-    margin-right: 1em;
+    flex: 1 1 220px;
+  }
+}
+
+@media (max-width: 600px) {
+  .row mat-form-field {
+    flex-basis: 100%;
   }
 }

@@ -1,17 +1,10 @@
-.full-width-table {
-  width: 100%;
+td.mat-mdc-cell {
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
 }
 
-.fabButton {
-  position:fixed;
-  bottom: 1rem;
-  right: 1rem;
-}
-
-.terminee {
-  background-color: gray;
-}
-
-.incorrecte {
-  background-color: red;
+@media (max-width: 720px) {
+  .table-card table {
+    min-width: 760px;
+  }
 }

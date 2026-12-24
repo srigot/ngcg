@@ -1,27 +1,47 @@
 <mat-sidenav-container class="sidenav-container">
   <mat-sidenav #drawer class="sidenav" fixedInViewport [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
     [mode]="(isHandset$ | async) ? 'over' : 'side'" [opened]="(isHandset$ | async) === false">
-    <mat-toolbar>Menu</mat-toolbar>
-    <mat-nav-list>
-      <a mat-list-item [routerLink]="[ '/conges' ]">Congés</a>
-      <a mat-list-item [routerLink]="[ '/types' ]">Types de congés</a>
+    <div class="sidenav-brand">
+      <span class="brand-mark"><mat-icon>event_available</mat-icon></span>
+      <span>
+        <span class="brand-eyebrow">ESPACE PERSONNEL</span>
+        <strong>Mes congés</strong>
+      </span>
+    </div>
+    <mat-nav-list aria-label="Navigation principale">
+      <a mat-list-item [routerLink]="['/conges']" routerLinkActive="active">
+        <mat-icon matListItemIcon>event_note</mat-icon>
+        <span matListItemTitle>Congés</span>
+      </a>
+      <a mat-list-item [routerLink]="['/types']" routerLinkActive="active">
+        <mat-icon matListItemIcon>category</mat-icon>
+        <span matListItemTitle>Types de congés</span>
+      </a>
       <mat-divider></mat-divider>
-      <a mat-list-item [routerLink]="[ 'param' ]">Paramétrage</a>
-      <a mat-list-item [routerLink]="[ '/confidentialite' ]">Confidentialité</a>
+      <a mat-list-item [routerLink]="['/param']" routerLinkActive="active">
+        <mat-icon matListItemIcon>tune</mat-icon>
+        <span matListItemTitle>Paramétrage</span>
+      </a>
+      <a mat-list-item [routerLink]="['/confidentialite']" routerLinkActive="active">
+        <mat-icon matListItemIcon>shield</mat-icon>
+        <span matListItemTitle>Confidentialité</span>
+      </a>
     </mat-nav-list>
+    <div class="sidenav-footer">Un suivi simple de vos absences</div>
   </mat-sidenav>
   <mat-sidenav-content>
-    <mat-toolbar color="primary">
+    <mat-toolbar class="topbar">
       @if (isHandset$ | async) {
-        <button type="button" aria-label="Toggle sidenav" mat-icon-button (click)="drawer.toggle()"
-          >
-          <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
+        <button type="button" aria-label="Ouvrir le menu" mat-icon-button (click)="drawer.toggle()">
+          <mat-icon>menu</mat-icon>
         </button>
       }
-      <span>Mes congés</span>
+      <span class="topbar-title">Mes congés</span>
       <span class="flex"></span>
       <app-avatar></app-avatar>
     </mat-toolbar>
-    <router-outlet></router-outlet>
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
   </mat-sidenav-content>
 </mat-sidenav-container>

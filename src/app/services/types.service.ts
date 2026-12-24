@@ -17,6 +17,7 @@ export class TypesService {
   private _typesRef: CollectionReference<TypeConges, DocumentData> | null = null;
   private _types$?: Observable<DocumentData[]>;
   private _typesSubject = new BehaviorSubject<TypeConges[]>([]);
+  private _loadedSubject = new BehaviorSubject<boolean>(false);
   private _converter: FirestoreDataConverter<TypeConges> = {
     toFirestore(type: WithFieldValue<TypeConges>): DocumentData {
       return {
@@ -48,6 +49,7 @@ export class TypesService {
   ) {
     this.auth.user$.pipe(
       tap(user => {
+        this._loadedSubject.next(false);
         this._typesRef = user
           ? collection(this._firestore, 'users/' + user.uid + '/types').withConverter(this._converter)
           : null;
@@ -57,7 +59,16 @@ export class TypesService {
         }
         return collectionData(query(this._typesRef, orderBy('dateDebut')), { idField: 'key' }) as Observable<TypeConges[]>;
       }),
-    ).subscribe(types => { this._typesSubject.next(types); });
+    ).subscribe(types => {
+      this._typesSubject.next(types);
+      this._loadedSubject.next(true);
+    });
+  }
+
+  get loaded$(): Observable<boolean> {
+    return combineLatest([this._loadedSubject, this._congesServices.loaded$]).pipe(
+      map(([typesLoaded, congesLoaded]) => typesLoaded && congesLoaded)
+    );
   }
 
   getAllTypes(): Observable<TypeConges[]> {
