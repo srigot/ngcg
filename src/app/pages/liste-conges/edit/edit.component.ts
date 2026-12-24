@@ -120,8 +120,10 @@ export class EditComponent implements OnInit {
     dialogRef.afterClosed().pipe(untilDestroyed(this))
       .subscribe(result => {
         if (result) {
-          this.congesServices.deleteConges(this.key).then(() => {
+          this.congesServices.deleteConges({ key: this.key, eventId: this.eventId }).then(() => {
             this.retourListe();
+          }).catch((err) => {
+            console.error(err);
           });
         }
       });
