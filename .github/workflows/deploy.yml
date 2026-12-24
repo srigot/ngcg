@@ -67,7 +67,5 @@ jobs:
           credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           project_id: mescg-3237d
 
-      - name: Add webframework experiments
-        run: ./node_modules/.bin/firebase experiments:enable webframeworks
       - name: Deploy to Firebase Hosting
         run: ./node_modules/.bin/firebase deploy --only hosting --project mescg-3237d --non-interactive
