@@ -1,17 +1,112 @@
 .sidenav-container {
   height: 100%;
+  background: #f5f7fb;
 }
 
 .sidenav {
-  width: 200px;
+  width: 264px;
+  border-right: 1px solid #e4e8f0;
+  background: #fff;
 }
 
-.sidenav .mat-toolbar {
-  background: inherit;
+.sidenav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 88px;
+  padding: 0 1.35rem;
+  border-bottom: 1px solid #edf0f5;
 }
 
-.mat-toolbar.mat-primary {
+.brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  background: #e9edff;
+  color: #3949ab;
+}
+
+.brand-mark mat-icon {
+  width: 22px;
+  height: 22px;
+  font-size: 22px;
+}
+
+.brand-eyebrow {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: #7b8497;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.sidenav-brand strong {
+  color: #20283a;
+  font-size: 1.05rem;
+}
+
+mat-nav-list {
+  padding: 1rem 0.7rem;
+}
+
+mat-nav-list a {
+  margin: 0.2rem 0;
+  border-radius: 10px;
+  color: #596377;
+}
+
+mat-nav-list a mat-icon {
+  color: #7c8699;
+}
+
+mat-nav-list a.active {
+  background: #eef1ff;
+  color: #3949ab;
+  font-weight: 600;
+}
+
+mat-nav-list a.active mat-icon {
+  color: #3949ab;
+}
+
+mat-nav-list mat-divider {
+  margin: 0.75rem 0;
+}
+
+.sidenav-footer {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  color: #8a93a5;
+  font-size: 0.78rem;
+}
+
+.topbar {
   position: sticky;
   top: 0;
   z-index: 1;
+  height: 64px;
+  border-bottom: 1px solid #e7eaf1;
+  background: rgb(255 255 255 / 94%);
+  color: #20283a;
+  backdrop-filter: blur(12px);
+}
+
+.topbar-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    height: 56px;
+  }
+
+  .sidenav {
+    width: min(84vw, 300px);
+  }
 }
