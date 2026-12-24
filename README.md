@@ -43,3 +43,16 @@ Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protrac
 `deprecated`: Run `ng deploy` pour déployer sur Firebase Hosting
 
 Remplacer par `firebase deploy`
+
+### Déploiement automatique
+
+Le workflow GitHub Actions `.github/workflows/deploy.yml` construit puis déploie
+sur Firebase Hosting à chaque mise à jour de la branche `master`. Pour l'activer,
+ajouter ces secrets dans **Settings > Secrets and variables > Actions** :
+
+- `FIREBASE_CONFIG` : configuration Firebase Web au format JSON, avec les clés
+  `apiKey`, `authDomain`, `projectId`, `appId` et `clientId`. Le workflow
+  l'utilise pour générer `src/environments/firebase.ts`, ignoré par Git.
+- `FIREBASE_SERVICE_ACCOUNT` : contenu JSON de la clé d'un compte de service
+  Google Cloud avec le rôle **Firebase Hosting Admin** sur le projet
+  `mescg-3237d`.
