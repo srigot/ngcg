@@ -22,20 +22,20 @@ import { TypesService } from 'src/app/services/types.service';
 })
 export class EditComponent implements OnInit {
   congeForm = new FormGroup({
-    dateDebut: new FormControl<Moment>(null, [Validators.required]),
-    dateFin: new FormControl<Moment>(null, [Validators.required]),
+    dateDebut: new FormControl<Moment | null>(null, [Validators.required]),
+    dateFin: new FormControl<Moment | null>(null, [Validators.required]),
     joursPris: new FormArray<FormGroup<{
-      type: FormControl<string>;
-      nombreJours: FormControl<number>
+      type: FormControl<string | null>;
+      nombreJours: FormControl<number | null>
     }>>([this.addLigneType()]),
     previsionnel: new FormControl<boolean>(false),
   });
 
   public modeEdition = false;
-  private key: string;
-  private eventId: string;
+  private key = '';
+  private eventId?: string;
 
-  listeTypesConges: TypeConges[];
+  listeTypesConges: TypeConges[] = [];
 
   constructor(
     private congesServices: CongesService,
@@ -46,8 +46,8 @@ export class EditComponent implements OnInit {
 
   ngOnInit(): void {
     combineLatest(
-      [this.congeForm.get('dateDebut').valueChanges,
-      this.congeForm.get('dateFin').valueChanges,
+      [this.congeForm.controls.dateDebut.valueChanges,
+      this.congeForm.controls.dateFin.valueChanges,
       this.typesServices.getTypesAvecRestantFiltres()]
     ).pipe(
       untilDestroyed(this),
@@ -81,8 +81,8 @@ export class EditComponent implements OnInit {
 
   addLigneType() {
     return new FormGroup({
-      type: new FormControl<string>(null, Validators.required),
-      nombreJours: new FormControl<number>(null, Validators.required),
+      type: new FormControl<string | null>(null, Validators.required),
+      nombreJours: new FormControl<number | null>(null, Validators.required),
     });
   }
 
@@ -90,7 +90,18 @@ export class EditComponent implements OnInit {
     if (this.congeForm.invalid) {
       return;
     }
-    const data: Conges = { ...this.congeForm.getRawValue(), key: this.key, eventId: this.eventId };
+    const raw = this.congeForm.getRawValue();
+    const data: Conges = {
+      key: this.key,
+      eventId: this.eventId,
+      dateDebut: raw.dateDebut!,
+      dateFin: raw.dateFin!,
+      joursPris: raw.joursPris.map(ligne => ({
+        type: ligne.type!,
+        nombreJours: ligne.nombreJours!,
+      })),
+      previsionnel: raw.previsionnel ?? false,
+    };
     this.mettreAJourConge(data)
       .then(() => {
         this.zone.run(() => {

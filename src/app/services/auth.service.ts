@@ -41,7 +41,7 @@ export class AuthService {
             reject(error);
           }
         },
-        onerror: (error) => reject(error),
+        onerror: (error: unknown) => reject(error),
         timeout: 10000,
         ontimeout: () => reject(new Error('Google API client initialization timed out')),
       });
@@ -115,7 +115,7 @@ export class AuthService {
     return GoogleAuthProvider.credentialFromResult(userCredential);
   }
 
-  get user$(): Observable<User> {
+  get user$(): Observable<User | null> {
     return user(this._auth);
   }
 }

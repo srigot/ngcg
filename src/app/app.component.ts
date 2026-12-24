@@ -13,7 +13,7 @@ import { MatSidenav } from '@angular/material/sidenav';
     standalone: false
 })
 export class AppComponent {
-  @ViewChild('drawer') drawer: MatSidenav;
+  @ViewChild('drawer') drawer!: MatSidenav;
 
   isHandset$: Observable<boolean> = this.breakpointObserver.observe(Breakpoints.Handset)
     .pipe(

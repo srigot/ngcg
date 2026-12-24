@@ -27,7 +27,7 @@ export class EditTypesComponent implements OnInit {
   });
 
   public modeEdition = false;
-  private key: string;
+  private key = '';
 
   constructor(
     private fb: UntypedFormBuilder, private route: ActivatedRoute, private router: Router, private typesServices: TypesService,
@@ -40,7 +40,9 @@ export class EditTypesComponent implements OnInit {
       this.typesServices.getType(this.key)
         .pipe(untilDestroyed(this))
         .subscribe(t => {
-          this.typeForm.patchValue(t);
+          if (t) {
+            this.typeForm.patchValue(t);
+          }
         });
     } else {
       this.typeForm.controls.dateDebut.valueChanges
@@ -51,7 +53,18 @@ export class EditTypesComponent implements OnInit {
 
   onSubmit() {
     let retour: Promise<any>;
-    const data: TypeConges = { ...this.typeForm.value, key: this.key };
+    const raw = this.typeForm.getRawValue();
+    if (!raw.dateDebut || !raw.dateFin || !raw.nom) {
+      return;
+    }
+    const data: TypeConges = {
+      key: this.key,
+      dateDebut: raw.dateDebut as Moment,
+      dateFin: raw.dateFin as Moment,
+      nom: raw.nom,
+      nombreJours: raw.nombreJours ?? 0,
+      anticipable: raw.anticipable ?? false,
+    };
     if (this.modeEdition) {
       retour = this.typesServices.updateType(data);
     } else {

@@ -17,7 +17,7 @@ import { AuthService } from 'src/app/services/auth.service';
     styleUrls: ['./avatar.component.scss']
 })
 export class AvatarComponent implements OnInit {
-  user$: Observable<User>;
+  user$: Observable<User | null>;
 
   constructor(private authService: AuthService, private router: Router) {
     this.user$ = this.authService.user$;

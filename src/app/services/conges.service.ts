@@ -13,9 +13,9 @@ import { ParametrageService } from './parametrage.service';
   providedIn: 'root'
 })
 export class CongesService {
-  private congesRef: CollectionReference<DocumentData>;
+  private congesRef: CollectionReference<Conges, DocumentData> | null = null;
   private _congesSubject = new BehaviorSubject<Conges[]>([]);
-  private _subscription: Subscription = null;
+  private _subscription: Subscription | null = null;
 
   private _converter: FirestoreDataConverter<Conges> = {
     toFirestore(conge: WithFieldValue<Conges>): DocumentData {
@@ -24,17 +24,17 @@ export class CongesService {
         dateFin: convertToTimestamp(conge.dateFin as moment.Moment),
         joursPris: conge.joursPris,
         eventId: conge.eventId,
-        previsionnel: conge.previsionnel || null,
+        previsionnel: conge.previsionnel ?? null,
       }
     },
     fromFirestore(snapshot, options): Conges {
       const data = snapshot.data(options);
       return {
-        dateDebut: convertToDate(data.dateDebut),
-        dateFin: convertToDate(data.dateFin),
+        dateDebut: convertToDate(data.dateDebut)!,
+        dateFin: convertToDate(data.dateFin)!,
         joursPris: data.joursPris,
         eventId: data.eventId,
-        previsionnel: data.previsionnel || null,
+        previsionnel: data.previsionnel ?? null,
         key: data.key,
       }
     }
@@ -48,9 +48,14 @@ export class CongesService {
   ) {
     this.auth.user$.pipe(
       tap(user => {
-        this.congesRef = user ? collection(this._firestore, 'users/' + user.uid + '/conges').withConverter(this._converter) : null;
+        this.congesRef = user
+          ? collection(this._firestore, 'users/' + user.uid + '/conges').withConverter(this._converter)
+          : null;
       }), switchMap(user => {
-        return (user ? collectionData(query(this.congesRef, orderBy('dateDebut')), { idField: 'key' }) : of([])) as Observable<Conges[]>;
+        if (!user || !this.congesRef) {
+          return of([]) as Observable<Conges[]>;
+        }
+        return collectionData(query(this.congesRef, orderBy('dateDebut')), { idField: 'key' }) as Observable<Conges[]>;
       }),
     ).subscribe(conges => { this._congesSubject.next(conges); });
   }
@@ -65,18 +70,20 @@ export class CongesService {
     return this._congesSubject;
   }
 
-  getConge(key: string): Observable<Conges> {
+  getConge(key: string): Observable<Conges | undefined> {
     return this._congesSubject.pipe(
       map(conges => conges.find(c => c.key === key))
     );
   }
 
   updateConge(conges: Conges): Promise<void> {
+    if (!this.congesRef) throw new Error('Cannot update absences without a signed-in user');
     const refDoc = doc(this.congesRef, conges.key).withConverter(this._converter);
     return updateDoc(refDoc, this._converter.toFirestore(conges));
   }
 
   saveConges(conges: Conges): Promise<DocumentReference<DocumentData>> {
+    if (!this.congesRef) throw new Error('Cannot save absences without a signed-in user');
     return addDoc(this.congesRef, this._converter.toFirestore(conges));
   }
 
@@ -97,6 +104,7 @@ export class CongesService {
   }
 
   deleteConges(key: string): Promise<void> {
+    if (!this.congesRef) throw new Error('Cannot delete absences without a signed-in user');
     const refDoc = doc(this.congesRef, key).withConverter(this._converter);
     return deleteDoc(refDoc);
   }
@@ -105,7 +113,7 @@ export class CongesService {
     if ((conges.eventId === null || conges.eventId === undefined) && retourCalendar != null) {
       conges.eventId = retourCalendar.result.id;
     } else {
-      conges.eventId = null;
+      conges.eventId = undefined;
     }
   }
 

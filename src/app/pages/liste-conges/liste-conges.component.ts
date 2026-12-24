@@ -24,7 +24,7 @@ export class ListeCongesComponent {
   constructor() {
     this.listeConges = toSignal(this._congesService.getAllConges().pipe(
       map(conges => conges.map(conge => ({ ...conge, totalJours: conge.joursPris.reduce((a, b) => a + b.nombreJours, 0) })))
-    ));
+    ), { initialValue: [] });
   }
 
 }

@@ -17,7 +17,7 @@ export class CalendarService {
 
   async getListeCalendrier(): Promise<any> {
     await this.authService.ensureCalendarAccess();
-    return gapi.client.calendar.events.list({ calendarId: CALENDAR_ID }).then((res) => {
+    return gapi.client.calendar.events.list({ calendarId: CALENDAR_ID }).then((res: any) => {
       console.log(res);
     });
   }
@@ -61,7 +61,7 @@ export class CalendarService {
         const val = await this.updateEvent(data);
         return await Promise.resolve(val);
       } catch (err) {
-        if (err.status === 404) {
+        if ((err as { status?: number }).status === 404) {
           return this.insertEvent(data);
         } else {
           return Promise.reject(err);

@@ -14,5 +14,5 @@ export class ListeTypesComponent {
   private _typesServices = inject(TypesService);
 
   displayedColumns: string[] = ['nom', 'dateDebut', 'dateFin', 'nombreJours', 'joursRestants', 'actions'];
-  listeTypes: Signal<TypeConges[]> = toSignal(this._typesServices.getTypesAvecRestantFiltres());
+  listeTypes: Signal<TypeConges[]> = toSignal(this._typesServices.getTypesAvecRestantFiltres(), { initialValue: [] });
 }
