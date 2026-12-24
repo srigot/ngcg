@@ -23,7 +23,7 @@ export class CongesService {
         dateDebut: convertToTimestamp(conge.dateDebut as moment.Moment),
         dateFin: convertToTimestamp(conge.dateFin as moment.Moment),
         joursPris: conge.joursPris,
-        eventId: conge.eventId,
+        eventId: conge.eventId ?? null,
         previsionnel: conge.previsionnel ?? null,
       }
     },
@@ -103,17 +103,24 @@ export class CongesService {
       });
   }
 
-  deleteConges(key: string): Promise<void> {
+  deleteConges(conge: Pick<Conges, 'key' | 'eventId'>): Promise<void> {
+    if (!this.congesRef) throw new Error('Cannot delete absences without a signed-in user');
+    if (conge.eventId === null || conge.eventId === undefined) {
+      return this.deleteDocument(conge.key);
+    }
+    return this.calendarService.deleteEvent(conge.eventId).then(() => this.deleteDocument(conge.key));
+  }
+
+  private deleteDocument(key: string): Promise<void> {
     if (!this.congesRef) throw new Error('Cannot delete absences without a signed-in user');
     const refDoc = doc(this.congesRef, key).withConverter(this._converter);
     return deleteDoc(refDoc);
   }
 
-  private updateEventId(conges: Conges, retourCalendar: any) {
-    if ((conges.eventId === null || conges.eventId === undefined) && retourCalendar != null) {
-      conges.eventId = retourCalendar.result.id;
-    } else {
-      conges.eventId = undefined;
+  private updateEventId(conges: Conges, retourCalendar: { result?: { id?: string } } | null | undefined) {
+    const eventId = retourCalendar?.result?.id;
+    if (eventId !== undefined && eventId !== null) {
+      conges.eventId = eventId;
     }
   }
 

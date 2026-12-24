@@ -39,6 +39,20 @@ export class CalendarService {
     });
   }
 
+  async deleteEvent(eventId: string): Promise<void> {
+    await this.authService.ensureCalendarAccess();
+    try {
+      await gapi.client.calendar.events.delete({
+        calendarId: CALENDAR_ID,
+        eventId,
+      });
+    } catch (err) {
+      if ((err as { status?: number }).status !== 404) {
+        throw err;
+      }
+    }
+  }
+
   private getDatas(conge: Conges): any {
     const dateFinPlusUn = moment(conge.dateFin).add(1, 'days');
     return {
