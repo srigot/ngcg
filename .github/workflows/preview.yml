@@ -1,0 +1,76 @@
+name: Firebase Hosting preview
+
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-hosting-preview-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Firebase client configuration
+        env:
+          FIREBASE_CONFIG: ${{ secrets.FIREBASE_CONFIG }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+
+          if (!process.env.FIREBASE_CONFIG) {
+            throw new Error('The FIREBASE_CONFIG repository secret is required.');
+          }
+
+          let firebase;
+          try {
+            firebase = JSON.parse(process.env.FIREBASE_CONFIG);
+          } catch {
+            throw new Error('FIREBASE_CONFIG must contain valid JSON.');
+          }
+
+          for (const key of ['apiKey', 'authDomain', 'projectId', 'appId', 'clientId']) {
+            if (typeof firebase[key] !== 'string' || firebase[key].length === 0) {
+              throw new Error(`FIREBASE_CONFIG must include a non-empty "${key}".`);
+            }
+          }
+
+          fs.writeFileSync(
+            'src/environments/firebase.ts',
+            `export const firebase = ${JSON.stringify(firebase, null, 2)};\n`,
+          );
+          NODE
+
+      - name: Build application
+        run: npm run build
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          project_id: mescg-3237d
+
+      - name: Deploy preview channel
+        env:
+          CHANNEL_ID: pr-${{ github.event.pull_request.number }}
+        run: ./node_modules/.bin/firebase hosting:channel:deploy "$CHANNEL_ID" --only hosting --project mescg-3237d --expires 7d --non-interactive
