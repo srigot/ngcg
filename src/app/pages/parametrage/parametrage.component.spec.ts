@@ -4,6 +4,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { of } from 'rxjs';
 import { ParametrageService } from 'src/app/services/parametrage.service';
+import { TemplatesModule } from 'src/app/templates/templates.module';
 
 import { ParametrageComponent } from './parametrage.component';
 
@@ -14,7 +15,7 @@ describe('ParametrageComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ParametrageComponent],
-      imports: [ReactiveFormsModule, MatListModule, MatSlideToggleModule],
+      imports: [ReactiveFormsModule, MatListModule, MatSlideToggleModule, TemplatesModule],
       providers: [{
         provide: ParametrageService,
         useValue: { showHistorique$: of(true), modifyParamShowHistorique: () => undefined },

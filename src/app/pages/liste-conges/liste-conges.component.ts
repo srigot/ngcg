@@ -20,6 +20,7 @@ export class ListeCongesComponent {
 
   displayedColumns: string[] = ['dateDebut', 'dateFin', 'joursPris', 'actions'];
   public listeConges: Signal<AffichageConges[]>;
+  public isLoaded: Signal<boolean> = toSignal(this._congesService.loaded$, { initialValue: false });
 
   constructor() {
     this.listeConges = toSignal(this._congesService.getAllConges().pipe(

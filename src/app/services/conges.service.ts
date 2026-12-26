@@ -15,6 +15,7 @@ import { ParametrageService } from './parametrage.service';
 export class CongesService {
   private congesRef: CollectionReference<Conges, DocumentData> | null = null;
   private _congesSubject = new BehaviorSubject<Conges[]>([]);
+  private _loadedSubject = new BehaviorSubject<boolean>(false);
   private _subscription: Subscription | null = null;
 
   private _converter: FirestoreDataConverter<Conges> = {
@@ -48,6 +49,7 @@ export class CongesService {
   ) {
     this.auth.user$.pipe(
       tap(user => {
+        this._loadedSubject.next(false);
         this.congesRef = user
           ? collection(this._firestore, 'users/' + user.uid + '/conges').withConverter(this._converter)
           : null;
@@ -57,7 +59,10 @@ export class CongesService {
         }
         return collectionData(query(this.congesRef, orderBy('dateDebut')), { idField: 'key' }) as Observable<Conges[]>;
       }),
-    ).subscribe(conges => { this._congesSubject.next(conges); });
+    ).subscribe(conges => {
+      this._congesSubject.next(conges);
+      this._loadedSubject.next(true);
+    });
   }
 
   public getAllConges(): Observable<Conges[]> {
@@ -68,6 +73,10 @@ export class CongesService {
 
   public get conges$() {
     return this._congesSubject;
+  }
+
+  public get loaded$(): Observable<boolean> {
+    return this._loadedSubject.asObservable();
   }
 
   getConge(key: string): Observable<Conges | undefined> {

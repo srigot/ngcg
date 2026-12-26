@@ -13,7 +13,10 @@ describe('ListeCongesComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [ListeCongesModule, RouterTestingModule],
-      providers: [{ provide: CongesService, useValue: { getAllConges: () => of([]) } }]
+      providers: [{
+        provide: CongesService,
+        useValue: { getAllConges: () => of([]), loaded$: of(true) }
+      }]
     })
     .compileComponents();
   }));
@@ -26,5 +29,9 @@ describe('ListeCongesComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should show a helpful message when there are no leave entries', () => {
+    expect(fixture.nativeElement.querySelector('.empty-state')).not.toBeNull();
   });
 });
