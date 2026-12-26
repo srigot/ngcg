@@ -58,6 +58,9 @@ jobs:
           );
           NODE
 
+      - name: Run unit tests
+        run: npm test -- --watch=false --browsers=ChromeHeadless
+
       - name: Build production application
         run: npm run build
 
