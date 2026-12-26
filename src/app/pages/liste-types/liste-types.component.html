@@ -50,10 +50,11 @@
         <ng-container matColumnDef="joursRestants">
           <th mat-header-cell *matHeaderCellDef>Jours restants</th>
           <td mat-cell *matCellDef="let type">
+            @let joursRestants = type.nombreJours - type.joursPoses;
             <span class="status-badge"
-              [class.status-badge--success]="type.joursPoses === type.nombreJours"
-              [class.status-badge--warning]="type.joursPoses > type.nombreJours">
-              {{ type.nombreJours - type.joursPoses }}
+              [class.status-badge--success]="joursRestants > 0"
+              [class.status-badge--warning]="joursRestants <= 0">
+              {{ joursRestants }}
             </span>
           </td>
         </ng-container>
