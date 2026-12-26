@@ -54,7 +54,7 @@ export class EditTypesComponent implements OnInit {
   onSubmit() {
     let retour: Promise<any>;
     const raw = this.typeForm.getRawValue();
-    if (!raw.dateDebut || !raw.dateFin || !raw.nom) {
+    if (this.typeForm.invalid || !raw.dateDebut || !raw.dateFin || !raw.nom) {
       return;
     }
     const data: TypeConges = {
