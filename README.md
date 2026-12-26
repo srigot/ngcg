@@ -46,9 +46,20 @@ Remplacer par `firebase deploy`
 
 ### Déploiement automatique
 
-Le workflow GitHub Actions `.github/workflows/deploy.yml` construit puis déploie
-sur Firebase Hosting à chaque mise à jour de la branche `master`. Pour l'activer,
-ajouter ces secrets dans **Settings > Secrets and variables > Actions** :
+Le workflow GitHub Actions `.github/workflows/deploy.yml` s'exécute à chaque
+push sur la branche `master`. Il installe les dépendances, lance les tests
+unitaires, construit l'application en production puis la déploie automatiquement
+sur Firebase Hosting. Les déploiements de production sont exécutés l'un après
+l'autre.
+
+Le workflow `.github/workflows/preview.yml` s'exécute à l'ouverture ou à la mise
+à jour d'une pull request. Il lance également les tests unitaires et construit
+l'application, puis déploie une prévisualisation Firebase valable 7 jours.
+Pour des raisons de sécurité, ce déploiement de prévisualisation est limité aux
+pull requests provenant d'une branche du même dépôt (pas aux forks).
+
+Les deux workflows nécessitent les secrets suivants, configurés dans
+**Settings > Secrets and variables > Actions** :
 
 - `FIREBASE_CONFIG` : configuration Firebase Web au format JSON, avec les clés
   `apiKey`, `authDomain`, `projectId`, `appId` et `clientId`. Le workflow
